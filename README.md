@@ -1,18 +1,45 @@
-# Crisis Router API
+# Crisis Router — Multimodal Disaster Triage & Routing System
 
-Backend that loads the trained models and exposes one endpoint for the website.
+Backend that loads the trained models and exposes the triage endpoint for the web interface, pairing visual damage assessment and Twitter-RoBERTa text classification with a deterministic priority router.
 
-## 1. Put the models next to app.py
-Download these from Drive (`MyDrive/CrisisRouter/models`) into a folder called `models/` here:
+---
 
-```
+## Team Members
+
+- **Aung Ko Min**
+- **Lin Phone Myat**
+- **Aman Gora**
+
+---
+
+## Architecture & Triage Logic
+
+1. **Multimodal Inference (`FastAPI`)**
+   - **Visual Damage Assessment (`ResNet50`):** Classifies uploaded photos into `little_or_no_damage`, `mild_damage`, or `severe_damage` using `damage_resnet50.pt`.
+   - **Humanitarian & Informativeness Classification (`Twitter-RoBERTa`):** Uses `text_informative_twitter_roberta/` and `text_humanitarian_twitter_roberta/` (replacing the older DistilBERT `text_informative` and `text_humanitarian` folders) alongside `humanitarian_scales.json`.
+   - **Location Extraction:** Extracts mentioned locations via `dslim/bert-base-NER`[cite: 4].
+
+2. **Deterministic Priority Router**
+   Instead of relying on an opaque model score alone, Crisis Router computes an auditable priority score:
+   $$\text{priority} = 0.4 \times \text{severity} + 0.3 \times P(\text{informative}) + 0.3 \times \text{urgency}$$
+   - **Thresholds:** `HIGH` (`0.60+`), `MEDIUM` (`0.35+`), `LOW` (`< 0.35`).
+   - **Team Routing:** Maps report categories directly to operational teams (*Medical / Search & Rescue*, *Relief Logistics*, *Utilities / Engineering*, *Monitoring Desk*, or *Archive*).
+   - **Confidence & Human-in-the-Loop Safeguards:** Displays per-prediction confidence percentages and flags low-confidence predictions for human review.
+
+---
+
+## 1. Put the models next to `app.py`
+
+To keep this repository lightweight and free of large binaries or exploratory notebooks, model weights and training notebooks are stored outside Git.
+
+Download these from Google Drive (`MyDrive/CrisisRouter/models`) into a folder called `models/` next to `app.py`[cite: 4]:
+
+```text
 models/
   damage_resnet50.pt
   humanitarian_scales.json
   text_informative_twitter_roberta/
   text_humanitarian_twitter_roberta/
-```
-The older DistilBERT folders (`text_informative`, `text_humanitarian`) are not needed.
 
 ## 2. Run
 ```
