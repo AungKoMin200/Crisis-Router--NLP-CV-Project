@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-lang-fixed="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crisis Router</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="results" data-title="title.res">
+<div id="site-header"></div>
+<main id="main" class="page doc"><div class="wrap">
+<h1>Results and model card</h1>
+<p class="lead">For examiners and reviewers. English only.</p>
+<div id="panels"></div>
+<section><h2>Priority rules</h2>
+<p>score = 0.5 × damage + 0.4 × need + 0.1 × useful. Damage: little or none 0, mild 0.5, severe 1. Need: people affected 1.0, infrastructure damage 0.7, rescue or donation 0.5, other relevant 0.3, not humanitarian 0. High if score ≥ 0.65, Medium if ≥ 0.35, otherwise Low. Missing inputs are dropped and the weights rescaled. If a model's top probability is below 0.55 the page shows a "look twice" note.</p></section>
+<section><h2>Model card</h2><ul>
+<li><b>Damage (photo):</b> EfficientNet-B0, compared with ResNet50. Classes: little or no, mild, severe.</li>
+<li><b>Report type and useful or not (text):</b> DistilBERT, compared with a TF-IDF + logistic regression baseline.</li>
+<li><b>Places:</b> dslim/bert-base-NER.</li>
+<li><b>Data:</b> CrisisMMD (non-commercial research licence). Data and trained weights are not included in this repository.</li>
+<li><b>Limits:</b> trained on a small set of past disasters, English text only. It can be wrong. A human reviewer must confirm every decision.</li></ul></section>
+<section><h2>Team</h2><div class="team">
+<div class="card"><b>Student name 1</b><br><span class="muted">Role · Reg. no.</span></div>
+<div class="card"><b>Student name 2</b><br><span class="muted">Role · Reg. no.</span></div>
+<div class="card"><b>Student name 3</b><br><span class="muted">Role · Reg. no.</span></div>
+<div class="card"><b>Student name 4</b><br><span class="muted">Role · Reg. no.</span></div></div>
+<p class="muted">Placeholders: replace with the real team details.</p></section>
+<section><h2>Credits</h2><p>Photographs and data keep their own licences. Add the hero photograph credit here once it is chosen.</p></section>
+</div></main>
+<div id="site-footer"></div>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/layout.js"></script>
+<script src="data/results-data.js"></script>
+<script src="js/results.js"></script>
+</body>
+</html>

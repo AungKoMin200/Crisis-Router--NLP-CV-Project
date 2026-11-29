@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crisis Router</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="history" data-title="title.history">
+<div id="site-header"></div>
+<main id="main" class="page"><div class="wrap">
+<h1 data-i18n="hist.title"></h1>
+<p class="lead" data-i18n="hist.lead" style="margin-bottom:28px"></p>
+<div class="tools">
+  <div class="seg" id="filter" role="group" data-i18n-aria="hist.filter">
+    <button type="button" data-f="all" data-i18n="hist.all" aria-pressed="true"></button>
+    <button type="button" data-f="high" data-i18n="hist.high" aria-pressed="false"></button>
+    <button type="button" data-f="medium" data-i18n="hist.medium" aria-pressed="false"></button>
+    <button type="button" data-f="low" data-i18n="hist.low" aria-pressed="false"></button>
+  </div>
+  <div class="search"><label class="sr" for="hs" data-i18n="hist.search"></label><input id="hs" type="search" data-i18n-placeholder="hist.search" placeholder=""></div>
+</div>
+<div id="list" aria-live="polite"></div>
+<div class="clear-row"><button type="button" class="btn-quiet" id="clear" data-i18n="hist.clear" hidden></button></div>
+</div></main>
+<div id="site-footer"></div>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/priority.js"></script>
+<script src="js/history.js"></script>
+</body>
+</html>
