@@ -1,8 +1,6 @@
 # Crisis-Router--NLP-CV-Project
 Multimodal disaster triage &amp; routing system combining Roberta text classification, ResNet50 visual damage assessment, and deterministic priority scoring via FastAPI.
 
-# Crisis Router — Multimodal Disaster Triage & Routing System
-
 Crisis Router is an end-to-end multimodal machine learning inference service and web application built to triage incoming disaster reports (text + images), assign explainable priority levels, and route reports to the appropriate response team.
 
 ---
